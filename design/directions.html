@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle: three directions for the voting screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Display:wght@300..900&family=Red+Hat+Text:wght@300..700&family=Shantell+Sans:wght@300..800&display=swap" rel="stylesheet">
+<style>
+/* ---------- comparison page chrome (deliberately neutral) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E4E4E1;color:#222;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.page-h{max-width:1340px;margin:0 auto;padding:40px 24px 8px}
+.page-h h1{font-size:22px;font-weight:650;letter-spacing:-.01em}
+.page-h p{max-width:70ch;margin-top:6px;color:#4A4A47}
+.cols{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;max-width:1340px;margin:0 auto;padding:28px 24px 80px}
+.col{width:390px;flex:0 0 390px}
+.col-h{font-size:17px;font-weight:650;margin:0 0 12px 4px}
+.col-h span{font-weight:400;color:#5A5A56;margin-left:6px}
+.phone{width:390px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -18px rgba(0,0,0,.35)}
+
+.plan{margin-top:24px;padding:4px}
+.plan-why{font-size:15px;line-height:1.45;margin-bottom:18px;color:#222}
+.plan h3{font-size:13px;font-weight:650;color:#4A4A47;margin:18px 0 8px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.sw li{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+.sw span{grid-row:span 2;width:28px;height:28px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sw b{font-size:13px;font-weight:600;line-height:1.2}
+.sw code{font:12px/1.2 ui-monospace,Menlo,monospace;color:#5A5A56}
+.ty li{display:flex;flex-direction:column;margin-bottom:8px}
+.ty .ts{font-size:22px;line-height:1.2;color:#111}
+.ty small{font-size:13px;color:#5A5A56}
+.ly li{position:relative;padding-left:14px;margin-bottom:6px;font-size:14px;line-height:1.45}
+.ly li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#8A8A85}
+
+/* =====================================================================
+   A. STICKER BOARD
+   ===================================================================== */
+.a{
+  --wb:#F5F7FA; --grid:#E2E7EE; --navy:#1E2A4A; --navy-2:#4A5675; --red:#C8243A;
+  --sun:#FFD25E; --coral:#FF9C8A; --mint:#85E0B5;
+  background-color:var(--wb);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;background-position:-1px -1px;
+  color:var(--navy);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:16px;line-height:1.45;
+  padding:28px 20px 24px;
+}
+.a :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.a-head{margin-bottom:8px}
+.a-from{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy-2)}
+.a-title{font-family:"Shantell Sans",cursive;font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.01em;margin:10px 0 8px}
+.a-sub{font-size:16px;color:var(--navy-2);max-width:30ch}
+.a-name{display:flex;align-items:center;gap:12px;margin-top:18px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:0 6px 0 18px;height:52px}
+.a-name span{font-size:14px;color:var(--navy-2);white-space:nowrap}
+.a-name input{flex:1;min-width:0;border:0;background:transparent;font-size:18px;font-weight:700;height:44px;padding:0 8px;border-radius:999px}
+.a-name input:focus-visible{outline-offset:0}
+.a-day{margin-top:26px}
+.a-dayname{font-family:"Shantell Sans",cursive;font-weight:650;font-size:21px;line-height:1.2;display:inline-block;padding-bottom:2px;
+  background:linear-gradient(var(--navy),var(--navy)) 0 100%/100% 2px no-repeat}
+.a-dayname span{font-weight:400;color:var(--navy-2)}
+.a-slots{margin-top:12px;display:flex;flex-direction:column;gap:14px}
+.a-slot{position:relative;display:flex;align-items:center;gap:14px}
+.a-time{position:relative;flex:0 0 68px;height:68px;border-radius:50%;border:2px dashed var(--navy-2);background:#fff;
+  font-size:18px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.a-time[aria-pressed="true"]{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.a-tick{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:var(--mint);border:2px solid var(--navy)}
+.a-tick::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:10px;border:solid var(--navy);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.a-who{flex:1;min-width:0}
+.a-dots{display:flex;gap:3px}
+.a-dot{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--navy);
+  box-shadow:inset 0 -2px 0 rgba(30,42,74,.14)}
+.a-sun{background:var(--sun)} .a-coral{background:var(--coral)} .a-mint{background:var(--mint)}
+.a-empty{background:transparent;box-shadow:none;border:1.5px dashed #7D879B}
+.a-me{flex:0 0 26px;width:26px;height:26px}
+.a-count{font-size:14px;margin-top:4px;color:var(--navy-2)}
+.a-count{font-variant-numeric:tabular-nums}
+.a-best .a-count{color:var(--navy);font-weight:700}
+.a-loop{position:absolute;left:-14px;top:-14px;width:calc(100% + 26px);height:calc(100% + 28px);pointer-events:none;overflow:visible}
+.a-loop path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.a-note{position:absolute;right:0;top:-34px;font-family:"Shantell Sans",cursive;font-weight:600;font-size:17px;color:var(--red);transform:rotate(-4deg)}
+.a-best{margin-top:26px}
+.a-foot{margin-top:32px}
+.a-cta{width:100%;height:56px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:700}
+
+/* =====================================================================
+   B. DAYLIGHT
+   ===================================================================== */
+.b{
+  --mist:#F1F3F4; --slate:#1D2733; --pewter:#56616D; --line:#E3E7EA;
+  --dawn:#F6C1A6; --noon:#F3DE8A; --dusk:#B6A6E3; --night:#2C3468; --glow:#FBF3D2;
+  background:var(--mist);color:var(--slate);font-family:"Red Hat Text",system-ui,sans-serif;font-size:16px;line-height:1.5;
+  padding:32px 16px 0;
+}
+.b :focus-visible{outline:2px solid var(--night);outline-offset:3px}
+.b-head{padding:0 8px}
+.b-from{font-size:15px;color:var(--pewter)}
+.b-title{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 16px}
+.b-best-line{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;max-width:32ch}
+.b-sun{flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:var(--noon);box-shadow:0 0 0 4px #F8EDC0}
+.b-name{display:block;margin-top:22px}
+.b-name span{display:block;font-size:14px;color:var(--pewter);margin-bottom:6px}
+.b-name input{width:100%;height:48px;border:1px solid #C9D0D6;border-radius:12px;background:#fff;padding:0 14px;font-size:17px}
+.b-name input:focus-visible{outline-offset:1px;border-color:var(--night)}
+.b-day{margin-top:28px}
+.b-dayhead{padding:0 8px 12px}
+.b-dayhead h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.005em}
+.b-band{position:relative;height:8px;border-radius:4px;margin-top:10px;
+  background:linear-gradient(90deg,var(--dawn) 0%,var(--noon) 33%,var(--dawn) 61%,var(--dusk) 72%,var(--night) 83%,var(--night) 100%)}
+.b-notch{position:absolute;top:-4px;width:10px;height:16px;margin-left:-5px;border-radius:5px;background:var(--mist);border:2px solid var(--slate)}
+.b-notch-on{background:var(--slate)}
+.b-bandscale{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--pewter);font-variant-numeric:tabular-nums}
+.b-slots{background:#fff;border-radius:20px;overflow:hidden}
+.b-slot{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 12px 10px 16px}
+.b-slot + .b-slot{border-top:1px solid var(--line)}
+.b-best{background:var(--glow)}
+.b-sw{flex:0 0 12px;height:36px;border-radius:6px}
+.b-main{flex:1;min-width:0}
+.b-time{font-family:"Red Hat Display",system-ui,sans-serif;font-size:24px;font-weight:450;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.b-flag{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#5C4A00;margin-top:2px}
+.b-flag svg{width:14px;height:14px;fill:#5C4A00;stroke:#5C4A00;stroke-width:1.4;stroke-linecap:round}
+.b-count{text-align:right;font-size:14px;color:var(--pewter)}
+.b-count b{font-size:17px;font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums}
+.b-meter{display:flex;gap:2px;margin-top:4px}
+.b-meter i{width:6px;height:6px;border-radius:50%;background:#D5DADF}
+.b-meter i.on{background:var(--slate)}
+.b-toggle{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1.5px solid #78838F;background:#fff;display:grid;place-items:center}
+.b-toggle svg{width:22px;height:22px;fill:none;stroke:transparent;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.b-toggle[aria-pressed="true"]{background:var(--night);border-color:var(--night)}
+.b-toggle[aria-pressed="true"] svg{stroke:#fff}
+.b-foot{position:sticky;bottom:0;margin:28px -16px 0;padding:14px 24px 22px;background:rgba(241,243,244,.94);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.b-foot p{font-size:15px;color:var(--pewter)}
+.b-cta{height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--night);color:#fff;font-weight:600;font-size:16px}
+
+/* =====================================================================
+   C. TALLY
+   ===================================================================== */
+.c{
+  --mari:#FFC629; --plum:#2A0E2C; --butter:#FFE7A0; --rose:#FF7AA2; --paper:#FFFFFF;
+  background:var(--mari);color:var(--plum);font-family:Archivo,system-ui,sans-serif;font-weight:450;font-size:16px;line-height:1.45;
+  padding:26px 18px 22px;
+}
+.c :focus-visible{outline:3px solid var(--plum);outline-offset:3px;box-shadow:0 0 0 6px var(--paper)}
+.c-from{font-size:15px;font-weight:600}
+.c-title{font-stretch:125%;font-weight:800;font-size:40px;line-height:.98;letter-spacing:-.025em;margin:8px 0 18px}
+.c-lead{background:var(--plum);color:var(--mari);padding:14px 16px 16px}
+.c-lead-k{font-size:14px;font-weight:600;color:var(--butter)}
+.c-lead-v{font-stretch:125%;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:2px 0 8px}
+.c-lead-n{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--butter)}
+.c-tally{fill:var(--plum);stroke:var(--plum);flex:0 0 auto}
+.c-tally-inv{fill:var(--mari);stroke:var(--mari)}
+.c-name{display:flex;align-items:center;margin-top:16px;border:3px solid var(--plum);background:var(--paper);height:54px}
+.c-name span{padding:0 12px 0 14px;font-size:14px;font-weight:600;border-right:3px solid var(--plum);height:100%;display:flex;align-items:center;background:var(--butter)}
+.c-name input{flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0 14px;font-size:18px;font-weight:650}
+.c-name input:focus-visible{outline-offset:-6px;box-shadow:none}
+.c-hint{margin-top:14px;font-size:15px}
+.c-day{margin-top:22px}
+.c-dayname{font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.015em;padding-bottom:6px;border-bottom:3px solid var(--plum)}
+.c-slot{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 10px 8px 0;border-bottom:3px solid var(--plum)}
+.c-check{flex:0 0 44px;width:44px;height:44px;border:3px solid var(--plum);background:var(--paper);display:grid;place-items:center;padding:0}
+.c-check svg{width:26px;height:26px;fill:none;stroke:transparent;stroke-width:3.2;stroke-linecap:square}
+.c-check[aria-pressed="true"]{background:var(--rose)}
+.c-check[aria-pressed="true"] svg{stroke:var(--plum)}
+.c-time{flex:0 0 auto;width:104px;font-stretch:125%;font-weight:800;font-size:25px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.c-slot .c-tally{margin-left:2px}
+.c-n{margin-left:auto;font-stretch:125%;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.c-best{background:var(--plum);color:var(--mari);padding-left:10px;margin:0 -8px;padding-right:18px}
+.c-best .c-tally{fill:var(--mari);stroke:var(--mari)}
+.c-best .c-check{border-color:var(--mari)}
+.c-foot{margin-top:26px}
+.c-cta{width:100%;height:58px;border:3px solid var(--plum);background:var(--plum);color:var(--mari);font-stretch:125%;font-weight:800;font-size:19px;letter-spacing:-.01em}
+
+</style>
+</head>
+<body>
+<header class="page-h">
+  <h1>Doodle voting screen: three directions</h1>
+  <p>Same poll in each: Tobias is planning Ana's farewell dinner, 8 people have answered, and Sofie has just opened the link and picked 3 times. Saturday at 18:00 leads with 7 of 8. Each mock is 390px wide. Pick one and I'll write DESIGN.md and the other screens in it.</p>
+</header>
+<main class="cols">
+
+<article class="col" aria-labelledby="h-a">
+  <h2 class="col-h" id="h-a">A. Sticker board <span>Warm and playful</span></h2>
+  
+<div class="phone a" role="region" aria-label="Direction A mock">
+  <header class="a-head">
+    <p class="a-from"><span class="a-dot a-sun a-me" aria-hidden="true">T</span>Tobias wants to find a night</p>
+    <h2 class="a-title">Farewell dinner for Ana</h2>
+    <p class="a-sub">Tap every time you could make it. 8 people have answered so far.</p>
+    <label class="a-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label>
+  </header>
+  <section class="a-day" aria-labelledby="a-Thu"><h3 id="a-Thu" class="a-dayname">Thursday <span>14 Jan</span></h3><ul class="a-slots"><li class="a-slot"><button class="a-time" aria-pressed="false" aria-label="Thursday 14 Jan, 18:00. 3 of 8 can make it.">18:00</button><div class="a-who"><ul class="a-dots" aria-label="Free: Tobias, Priya, Leo"><li class="a-dot a-sun" title="Tobias">T</li><li class="a-dot a-sun" title="Priya">P</li><li class="a-dot a-coral" title="Leo">L</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">3 of 8</p></div></li><li class="a-slot"><button class="a-time" aria-pressed="true" aria-label="Thursday 14 Jan, 19:30. 5 of 8 can make it.">19:30<span class=a-tick aria-hidden=true></span></button><div class="a-who"><ul class="a-dots" aria-label="Free: Tobias, Ana, Priya, Hanna, Leo"><li class="a-dot a-sun" title="Tobias">T</li><li class="a-dot a-coral" title="Ana">A</li><li class="a-dot a-sun" title="Priya">P</li><li class="a-dot a-mint" title="Hanna">H</li><li class="a-dot a-coral" title="Leo">L</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">5 of 8 + you</p></div></li></ul></section><section class="a-day" aria-labelledby="a-Fri"><h3 id="a-Fri" class="a-dayname">Friday <span>15 Jan</span></h3><ul class="a-slots"><li class="a-slot"><button class="a-time" aria-pressed="false" aria-label="Friday 15 Jan, 18:30. 4 of 8 can make it.">18:30</button><div class="a-who"><ul class="a-dots" aria-label="Free: Mikkel, Jonas, Hanna, Chiara"><li class="a-dot a-mint" title="Mikkel">M</li><li class="a-dot a-coral" title="Jonas">J</li><li class="a-dot a-mint" title="Hanna">H</li><li class="a-dot a-sun" title="Chiara">C</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">4 of 8</p></div></li><li class="a-slot"><button class="a-time" aria-pressed="false" aria-label="Friday 15 Jan, 20:00. 6 of 8 can make it.">20:00</button><div class="a-who"><ul class="a-dots" aria-label="Free: Tobias, Ana, Mikkel, Jonas, Leo, Chiara"><li class="a-dot a-sun" title="Tobias">T</li><li class="a-dot a-coral" title="Ana">A</li><li class="a-dot a-mint" title="Mikkel">M</li><li class="a-dot a-coral" title="Jonas">J</li><li class="a-dot a-coral" title="Leo">L</li><li class="a-dot a-sun" title="Chiara">C</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">6 of 8</p></div></li></ul></section><section class="a-day" aria-labelledby="a-Sat"><h3 id="a-Sat" class="a-dayname">Saturday <span>16 Jan</span></h3><ul class="a-slots"><li class="a-slot"><button class="a-time" aria-pressed="false" aria-label="Saturday 16 Jan, 13:00. 2 of 8 can make it.">13:00</button><div class="a-who"><ul class="a-dots" aria-label="Free: Ana, Hanna"><li class="a-dot a-coral" title="Ana">A</li><li class="a-dot a-mint" title="Hanna">H</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">2 of 8</p></div></li><li class="a-slot a-best"><svg class="a-loop" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true"><path d="M52 12 C 140 2, 300 0, 346 22 C 368 40, 352 80, 268 88 C 180 96, 50 94, 16 74 C -6 56, 10 22, 70 10 C 120 2, 200 4, 236 8"/></svg><p class="a-note">best so far!</p><button class="a-time" aria-pressed="true" aria-label="Saturday 16 Jan, 18:00. 7 of 8 can make it.">18:00<span class=a-tick aria-hidden=true></span></button><div class="a-who"><ul class="a-dots" aria-label="Free: Tobias, Ana, Mikkel, Priya, Jonas, Hanna, Chiara"><li class="a-dot a-sun" title="Tobias">T</li><li class="a-dot a-coral" title="Ana">A</li><li class="a-dot a-mint" title="Mikkel">M</li><li class="a-dot a-sun" title="Priya">P</li><li class="a-dot a-coral" title="Jonas">J</li><li class="a-dot a-mint" title="Hanna">H</li><li class="a-dot a-sun" title="Chiara">C</li><li class="a-dot a-empty"></li></ul><p class="a-count">7 of 8 + you</p></div></li><li class="a-slot"><button class="a-time" aria-pressed="true" aria-label="Saturday 16 Jan, 19:30. 5 of 8 can make it.">19:30<span class=a-tick aria-hidden=true></span></button><div class="a-who"><ul class="a-dots" aria-label="Free: Ana, Mikkel, Priya, Jonas, Leo"><li class="a-dot a-coral" title="Ana">A</li><li class="a-dot a-mint" title="Mikkel">M</li><li class="a-dot a-sun" title="Priya">P</li><li class="a-dot a-coral" title="Jonas">J</li><li class="a-dot a-coral" title="Leo">L</li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li><li class="a-dot a-empty"></li></ul><p class="a-count">5 of 8 + you</p></div></li></ul></section>
+  <footer class="a-foot">
+    <button class="a-cta">Send my 3 times</button>
+  </footer>
+</div>
+  
+<div class="plan">
+  <p class="plan-why">Dot voting on a whiteboard is how groups already decide things, so the screen explains itself.</p>
+  <h3>Colour</h3><ul class="sw"><li><span style="background:#F5F7FA"></span><b>Whiteboard</b><code>#F5F7FA</code></li><li><span style="background:#1E2A4A"></span><b>Marker navy</b><code>#1E2A4A</code></li><li><span style="background:#C8243A"></span><b>Circle red</b><code>#C8243A</code></li><li><span style="background:#FFD25E"></span><b>Sun sticker</b><code>#FFD25E</code></li><li><span style="background:#FF9C8A"></span><b>Coral sticker</b><code>#FF9C8A</code></li><li><span style="background:#85E0B5"></span><b>Mint sticker</b><code>#85E0B5</code></li></ul>
+  <h3>Type</h3><ul class="ty"><li><span class="ts" style="font-family:'Shantell Sans';font-weight:650">Shantell Sans</span><small>Titles, day names, the hand-written note</small></li><li><span class="ts" style="font-family:'Atkinson Hyperlegible'">Atkinson Hyperlegible</span><small>Everything you read or tap</small></li></ul>
+  <h3>Layout and shape</h3><ul class="ly"><li>Each time is a round sticker you press; the people who are free sit beside it as initialled dots.</li><li>Empty dot outlines always fill to 8, so a row reads as a fraction without any numbers.</li><li>Circles everywhere for things you touch, the best slot is circled by hand in red marker.</li><li>Left aligned on a faint grid, like a whiteboard in the office kitchen.</li></ul>
+</div>
+</article>
+
+<article class="col" aria-labelledby="h-b">
+  <h2 class="col-h" id="h-b">B. Daylight <span>Calm and minimal</span></h2>
+  
+<div class="phone b" role="region" aria-label="Direction B mock">
+  <header class="b-head">
+    <p class="b-from">Tobias Lund asked 9 people</p>
+    <h2 class="b-title">Farewell dinner for Ana</h2>
+    <p class="b-best-line"><span class="b-sun" aria-hidden="true"></span>Saturday at 18:00 works for the most people so far.</p>
+    <label class="b-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label>
+  </header>
+  <section class="b-day" aria-labelledby="b-Thu"><div class="b-dayhead"><h3 id="b-Thu">Thursday, 14 Jan</h3><div class="b-band" aria-hidden="true"><span class="b-notch" style="left:66.7%"></span><span class="b-notch b-notch-on" style="left:75.0%"></span></div><div class="b-bandscale" aria-hidden="true"><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div><ul class="b-slots"><li class="b-slot"><span class="b-sw" style="background:#D6B4C4" aria-hidden="true"></span><div class="b-main"><p class="b-time">18:00</p></div><div class="b-count"><p><b>3</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="false" aria-label="I can make Thursday 14 Jan, 18:00. 3 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li><li class="b-slot"><span class="b-sw" style="background:#948AC4" aria-hidden="true"></span><div class="b-main"><p class="b-time">19:30</p></div><div class="b-count"><p><b>5</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="true" aria-label="I can make Thursday 14 Jan, 19:30. 5 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li></ul></section><section class="b-day" aria-labelledby="b-Fri"><div class="b-dayhead"><h3 id="b-Fri">Friday, 15 Jan</h3><div class="b-band" aria-hidden="true"><span class="b-notch" style="left:69.4%"></span><span class="b-notch" style="left:77.8%"></span></div><div class="b-bandscale" aria-hidden="true"><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div><ul class="b-slots"><li class="b-slot"><span class="b-sw" style="background:#C6ADD4" aria-hidden="true"></span><div class="b-main"><p class="b-time">18:30</p></div><div class="b-count"><p><b>4</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="false" aria-label="I can make Friday 15 Jan, 18:30. 4 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li><li class="b-slot"><span class="b-sw" style="background:#716DA6" aria-hidden="true"></span><div class="b-main"><p class="b-time">20:00</p></div><div class="b-count"><p><b>6</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="false" aria-label="I can make Friday 15 Jan, 20:00. 6 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li></ul></section><section class="b-day" aria-labelledby="b-Sat"><div class="b-dayhead"><h3 id="b-Sat">Saturday, 16 Jan</h3><div class="b-band" aria-hidden="true"><span class="b-notch" style="left:38.9%"></span><span class="b-notch b-notch-on" style="left:66.7%"></span><span class="b-notch b-notch-on" style="left:75.0%"></span></div><div class="b-bandscale" aria-hidden="true"><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div><ul class="b-slots"><li class="b-slot"><span class="b-sw" style="background:#F4D890" aria-hidden="true"></span><div class="b-main"><p class="b-time">13:00</p></div><div class="b-count"><p><b>2</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="false" aria-label="I can make Saturday 16 Jan, 13:00. 2 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li><li class="b-slot b-best"><span class="b-sw" style="background:#D6B4C4" aria-hidden="true"></span><div class="b-main"><p class="b-time">18:00</p><p class="b-flag"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>Best time so far</p></div><div class="b-count"><p><b>7</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="true" aria-label="I can make Saturday 16 Jan, 18:00. 7 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li><li class="b-slot"><span class="b-sw" style="background:#948AC4" aria-hidden="true"></span><div class="b-main"><p class="b-time">19:30</p></div><div class="b-count"><p><b>5</b> of 8</p><span class="b-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><button class="b-toggle" aria-pressed="true" aria-label="I can make Saturday 16 Jan, 19:30. 5 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button></li></ul></section>
+  <footer class="b-foot">
+    <p>3 times selected</p>
+    <button class="b-cta">Save my times</button>
+  </footer>
+</div>
+  
+<div class="plan">
+  <p class="plan-why">When you meet is mostly about the light of day, so time of day becomes the only colour on the page.</p>
+  <h3>Colour</h3><ul class="sw"><li><span style="background:#F1F3F4"></span><b>Mist</b><code>#F1F3F4</code></li><li><span style="background:#1D2733"></span><b>Slate</b><code>#1D2733</code></li><li><span style="background:#F6C1A6"></span><b>Dawn</b><code>#F6C1A6</code></li><li><span style="background:#F3DE8A"></span><b>Noon</b><code>#F3DE8A</code></li><li><span style="background:#B6A6E3"></span><b>Dusk</b><code>#B6A6E3</code></li><li><span style="background:#2C3468"></span><b>Night</b><code>#2C3468</code></li></ul>
+  <h3>Type</h3><ul class="ty"><li><span class="ts" style="font-family:'Red Hat Display';font-weight:400">Red Hat Display</span><small>Title and times, light and large</small></li><li><span class="ts" style="font-family:'Red Hat Text'">Red Hat Text</span><small>Body, counts, controls</small></li></ul>
+  <h3>Layout and shape</h3><ul class="ly"><li>Every day carries a 6:00 to 24:00 sky band with notches where its slots fall; filled notches are yours.</li><li>Each time gets a swatch of its own light, so lunch looks different from a late dinner before you read it.</li><li>One quiet white sheet per day, hairline rows, 20px corners on sheets and full circles on toggles.</li><li>Best slot is said in a sentence at the top and lit with a noon wash in the list.</li></ul>
+</div>
+</article>
+
+<article class="col" aria-labelledby="h-c">
+  <h2 class="col-h" id="h-c">C. Tally <span>Bold and graphic</span></h2>
+  
+<div class="phone c" role="region" aria-label="Direction C mock">
+  <header class="c-head">
+    <p class="c-from">Tobias is asking</p>
+    <h2 class="c-title">Farewell dinner for Ana</h2>
+    <div class="c-lead">
+      <p class="c-lead-k">Most votes so far</p>
+      <p class="c-lead-v">Sat 16 Jan, 18:00</p>
+      <p class="c-lead-n"><svg class="c-tally c-tally-inv" viewBox="-4 0 58 24" width="58" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/><line x1="-3" y1="20" x2="24" y2="4" stroke-width="3" stroke-linecap="round"/><rect x="31" y="0" width="3" height="24" rx="1"/><rect x="37" y="0" width="3" height="24" rx="1"/></svg> 7 of 8, plus you</p>
+    </div>
+    <label class="c-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label>
+    <p class="c-hint">Check the times you can make. Marks count the 8 others.</p>
+  </header>
+  <section class="c-day" aria-labelledby="c-Thu"><h3 id="c-Thu" class="c-dayname">Thu 14 Jan</h3><ul class="c-slots"><li class="c-slot"><button class="c-check" aria-pressed="false" aria-label="I can make Thursday 14 Jan, 18:00. 3 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">18:00</p><svg class="c-tally" viewBox="-4 0 33 24" width="33" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/></svg><p class="c-n">3</p></li><li class="c-slot"><button class="c-check" aria-pressed="true" aria-label="I can make Thursday 14 Jan, 19:30. 5 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">19:30</p><svg class="c-tally" viewBox="-4 0 39 24" width="39" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/><line x1="-3" y1="20" x2="24" y2="4" stroke-width="3" stroke-linecap="round"/></svg><p class="c-n">5</p></li></ul></section><section class="c-day" aria-labelledby="c-Fri"><h3 id="c-Fri" class="c-dayname">Fri 15 Jan</h3><ul class="c-slots"><li class="c-slot"><button class="c-check" aria-pressed="false" aria-label="I can make Friday 15 Jan, 18:30. 4 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">18:30</p><svg class="c-tally" viewBox="-4 0 39 24" width="39" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/></svg><p class="c-n">4</p></li><li class="c-slot"><button class="c-check" aria-pressed="false" aria-label="I can make Friday 15 Jan, 20:00. 6 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">20:00</p><svg class="c-tally" viewBox="-4 0 52 24" width="52" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/><line x1="-3" y1="20" x2="24" y2="4" stroke-width="3" stroke-linecap="round"/><rect x="31" y="0" width="3" height="24" rx="1"/></svg><p class="c-n">6</p></li></ul></section><section class="c-day" aria-labelledby="c-Sat"><h3 id="c-Sat" class="c-dayname">Sat 16 Jan</h3><ul class="c-slots"><li class="c-slot"><button class="c-check" aria-pressed="false" aria-label="I can make Saturday 16 Jan, 13:00. 2 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">13:00</p><svg class="c-tally" viewBox="-4 0 27 24" width="27" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/></svg><p class="c-n">2</p></li><li class="c-slot c-best"><button class="c-check" aria-pressed="true" aria-label="I can make Saturday 16 Jan, 18:00. 7 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">18:00</p><svg class="c-tally" viewBox="-4 0 58 24" width="58" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/><line x1="-3" y1="20" x2="24" y2="4" stroke-width="3" stroke-linecap="round"/><rect x="31" y="0" width="3" height="24" rx="1"/><rect x="37" y="0" width="3" height="24" rx="1"/></svg><p class="c-n">7</p></li><li class="c-slot"><button class="c-check" aria-pressed="true" aria-label="I can make Saturday 16 Jan, 19:30. 5 of 8 can make it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><p class="c-time">19:30</p><svg class="c-tally" viewBox="-4 0 39 24" width="39" height="24" aria-hidden="true" focusable="false"><rect x="0" y="0" width="3" height="24" rx="1"/><rect x="6" y="0" width="3" height="24" rx="1"/><rect x="12" y="0" width="3" height="24" rx="1"/><rect x="18" y="0" width="3" height="24" rx="1"/><line x1="-3" y1="20" x2="24" y2="4" stroke-width="3" stroke-linecap="round"/></svg><p class="c-n">5</p></li></ul></section>
+  <footer class="c-foot"><button class="c-cta">Save my 3 times</button></footer>
+</div>
+  
+<div class="plan">
+  <p class="plan-why">A group poll is a vote count, so it should look like one: a loud scoreboard you can read in one glance.</p>
+  <h3>Colour</h3><ul class="sw"><li><span style="background:#FFC629"></span><b>Marigold</b><code>#FFC629</code></li><li><span style="background:#2A0E2C"></span><b>Plum</b><code>#2A0E2C</code></li><li><span style="background:#FFE7A0"></span><b>Butter</b><code>#FFE7A0</code></li><li><span style="background:#FF7AA2"></span><b>Rose</b><code>#FF7AA2</code></li><li><span style="background:#FFFFFF"></span><b>Paper</b><code>#FFFFFF</code></li></ul>
+  <h3>Type</h3><ul class="ty"><li><span class="ts" style="font-family:Archivo;font-stretch:125%;font-weight:800">Archivo Expanded 800</span><small>Title, days, times, numerals</small></li><li><span class="ts" style="font-family:Archivo;font-weight:450">Archivo 450</span><small>Body and controls</small></li></ul>
+  <h3>Layout and shape</h3><ul class="ly"><li>Poster scale: the title fills the width, times are set as large as the row allows.</li><li>Hand-counted tally marks next to a big numeral, so the leader is obvious from arm's length.</li><li>Square corners and 3px plum strokes on everything, no shadows, no gradients.</li><li>The best slot inverts to a solid plum block, both in the lead panel and in the list. Your ticks are rose.</li></ul>
+</div>
+</article>
+</main>
+</body>
+</html>
