@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle: voting screen, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Public+Sans:wght@400..700&family=Red+Hat+Display:wght@300..700&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ---------- comparison page chrome (neutral) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#E6E6E4;color:#222;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;text-align:left}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.page-h{width:1200px;margin:0 auto;padding:40px 0 0}
+.page-h h1{font-size:22px;font-weight:650}
+.page-h p{max-width:72ch;margin-top:6px;color:#4A4A47}
+.page-nav{display:flex;gap:8px;margin-top:16px}
+.page-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#222;text-decoration:none;font-weight:550;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.page-nav a:focus-visible{outline:2px solid #222;outline-offset:2px}
+main{width:1200px;margin:0 auto;padding:8px 0 96px}
+.dir{margin-top:56px;scroll-margin-top:24px}
+.dir-h{font-size:20px;font-weight:650}
+.dir-h span{font-weight:400;color:#5A5A56;margin-left:8px;font-size:17px}
+.dir-cap{font-size:13px;color:#5A5A56;margin:16px 0 8px}
+.dir-row{display:flex;gap:56px;align-items:flex-start;margin-top:8px}
+.win{width:1200px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 20px 50px -24px rgba(0,0,0,.35);background:#fff}
+.win-bar{height:40px;background:#F3F3F2;border-bottom:1px solid #DDD;display:flex;align-items:center;justify-content:center}
+.win-url{font-size:13px;color:#666;background:#fff;border-radius:6px;padding:3px 60px;box-shadow:inset 0 0 0 1px #E2E2E0}
+.screen.mob{width:390px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 20px 50px -24px rgba(0,0,0,.35)}
+
+.plan{flex:1;max-width:620px;padding-top:38px}
+.plan-why{font-size:16px;line-height:1.5;margin-bottom:4px}
+.plan h4{font-size:13px;font-weight:650;color:#4A4A47;margin:22px 0 8px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}
+.sw li{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:center}
+.sw span{grid-row:span 2;width:32px;height:32px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sw b{font-size:13px;font-weight:600;line-height:1.2}
+.sw code{font:12px/1.2 ui-monospace,Menlo,monospace;color:#5A5A56}
+.ty li{display:flex;flex-direction:column;margin-bottom:8px}
+.ty .ts{font-size:24px;line-height:1.2;color:#111}
+.ty small{font-size:13px;color:#5A5A56}
+.ly li{position:relative;padding-left:14px;margin-bottom:8px;font-size:14px;line-height:1.5;max-width:68ch}
+.ly li::before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;border-radius:50%;background:#8A8A85}
+
+/* =====================================================================
+   1. DAYLIGHT
+   ===================================================================== */
+.d{--mist:#F1F3F4;--paper:#fff;--slate:#1D2733;--pewter:#56616D;--line:#E3E7EA;--night:#2C3468;--noon:#F3DE8A;--glow:#FBF3D2;--ctl:#78838F;
+  background:var(--mist);color:var(--slate);font-family:"Red Hat Text",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.d :focus-visible{outline:2px solid var(--night);outline-offset:2px}
+.d.desk{padding:40px 40px 32px}
+.d.mob{padding:28px 16px 0}
+.d.mob > .d-from,.d.mob > .d-title,.d.mob > .d-note,.d.mob > .d-best,.d.mob > .d-name,.d.mob > .d-hint{margin-left:8px;margin-right:8px}
+.d-grid{display:grid;grid-template-columns:300px 1fr;gap:48px}
+.d-from{font-size:15px;color:var(--pewter)}
+.d-title{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:400;font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px}
+.desk .d-title{font-size:36px}
+.d-note{color:var(--pewter);max-width:40ch}
+.d-best{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:14px 16px;background:var(--glow);border-radius:12px;line-height:1.4}
+.d-sun{flex:0 0 14px;height:14px;margin-top:4px;border-radius:50%;background:#E2B930}
+.d-name{display:block;margin-top:20px}
+.d-name span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.d-name input{width:100%;height:48px;border:1px solid var(--ctl);border-radius:10px;background:#fff;padding:0 14px;font-size:17px}
+.d-subh{font-size:14px;font-weight:600;margin:28px 0 8px}
+.d-people{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:15px}
+.d-people li{display:flex;align-items:center;gap:8px}
+.d-av{width:26px;height:26px;border-radius:50%;background:#E1E5E9;display:grid;place-items:center;font-size:12px;font-weight:600}
+.d-hint{font-size:15px;color:var(--pewter);margin-top:24px}
+.desk .d-hint{margin-top:0}
+.d-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px;align-items:start}
+.d-day{margin-top:20px}
+.desk .d-day{margin-top:0}
+.d-day h3{font-size:16px;font-weight:400;color:var(--pewter);padding:0 8px 8px}
+.d-day h3 b{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:600;color:var(--slate);margin-right:4px}
+.d-sheet{background:var(--paper);border-radius:16px;overflow:hidden}
+.d-sheet li + li{border-top:1px solid var(--line)}
+.d-slot{width:100%;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:0;background:transparent}
+.d-slot.is-best{background:var(--glow)}
+.d-slot:focus-visible{outline-offset:-3px;border-radius:16px}
+.d-sw{flex:0 0 8px;height:32px;border-radius:4px}
+.d-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.d-time{font-family:"Red Hat Display",system-ui,sans-serif;font-size:23px;font-weight:450;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.d-flag{font-size:13px;font-weight:600;color:#5C4A00}
+.d-count{display:flex;flex-direction:column;align-items:flex-end;font-size:14px;color:var(--pewter)}
+.d-count b{font-weight:600;color:var(--slate);font-size:16px;font-variant-numeric:tabular-nums}
+.d-meter{display:flex;gap:2px;margin-top:4px}
+.d-meter i{width:5px;height:5px;border-radius:50%;background:#D3D9DE}
+.d-meter i.on{background:var(--slate)}
+.d-check{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ctl);display:grid;place-items:center;background:#fff}
+.d-check svg{width:16px;height:16px;fill:none;stroke:transparent;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.d-slot[aria-pressed="true"] .d-check{background:var(--night);border-color:var(--night)}
+.d-slot[aria-pressed="true"] .d-check svg{stroke:#fff}
+.d-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #DDE2E6;background:var(--mist)}
+.desk .d-foot{margin-top:32px;padding:18px 0 28px}
+.mob .d-foot{position:sticky;bottom:0;margin:28px -16px 0;padding:14px 24px 22px;background:rgba(241,243,244,.96)}
+.d-foot p{font-size:15px;color:var(--pewter)}
+.d-cta{height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--night);color:#fff;font-weight:600}
+
+/* =====================================================================
+   2. LEDGER
+   ===================================================================== */
+.l{--paper:#fff;--graphite:#22272B;--steel:#5E676F;--rule:#E1E4E6;--pine:#136F53;--tint:#E7F3EE;--ctl:#7A838B;
+  background:var(--paper);color:var(--graphite);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.l :focus-visible{outline:2px solid var(--graphite);outline-offset:2px}
+.l.desk{padding:40px 48px 0}
+.l.mob{padding:28px 20px 0}
+.l-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.l-headform{width:320px}
+.l-from{font-size:15px;color:var(--steel)}
+.l-title{font-size:28px;font-weight:650;line-height:1.2;letter-spacing:-.015em;margin:4px 0 6px}
+.desk .l-title{font-size:32px}
+.l-note{color:var(--steel);max-width:58ch}
+.l-name{display:block}
+.mob .l-name{margin-top:20px}
+.l-name span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.l-name input{width:100%;height:48px;border:1px solid var(--ctl);border-radius:6px;padding:0 12px;font-size:17px;background:#fff}
+.l-sum{margin-top:24px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:16px}
+.l-sum b{font-weight:650;color:var(--pine)}
+.l-table{margin-top:24px}
+.l-colh,.desk .l-row{display:grid;grid-template-columns:48px 150px 96px 240px 1fr;align-items:center;column-gap:16px}
+.l-colh{padding:0 16px 8px;font-size:13px;font-weight:600;color:var(--steel);border-bottom:1px solid var(--graphite)}
+.l-list li{border-bottom:1px solid var(--rule)}
+.desk .l-list li.l-first:not(:first-child){border-top:1px solid #B9C0C5;margin-top:-1px}
+.l-row{width:100%;min-height:56px;padding:8px 16px;border:0;background:transparent}
+.l-row:focus-visible{outline-offset:-2px}
+.l-row.is-best{background:var(--tint)}
+.l-box{width:24px;height:24px;border:1.5px solid var(--ctl);border-radius:6px;display:grid;place-items:center;background:#fff}
+.l-box svg{width:16px;height:16px;fill:none;stroke:transparent;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.l-row[aria-pressed="true"] .l-box{background:var(--pine);border-color:var(--pine)}
+.l-row[aria-pressed="true"] .l-box svg{stroke:#fff}
+.l-c-day{font-weight:600}
+.l-c-day small{font-size:15px;font-weight:400;color:var(--steel);margin-left:6px}
+.l-c-time{font-size:18px;font-weight:600}
+.l-c-free{display:flex;align-items:center;gap:10px}
+.l-bar{display:flex;gap:2px}
+.l-bar i{width:12px;height:10px;border-radius:2px;background:#DCE0E3}
+.l-bar i.on{background:var(--pine)}
+.l-n{font-size:15px;white-space:nowrap}
+.l-tag{font-size:13px;font-weight:650;color:#fff;background:var(--pine);border-radius:4px;padding:1px 6px}
+.l-c-who{font-size:15px;color:var(--steel);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* mobile row */
+.mob .l-dayh{padding:20px 0 8px;font-weight:650;font-size:15px;border-bottom:1px solid var(--graphite)}
+.mob .l-row{display:grid;grid-template-columns:24px 64px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;padding:10px 4px;min-height:64px;align-items:center}
+.mob .l-box{grid-row:span 2}
+.mob .l-c-time{grid-row:span 2}
+.mob .l-c-who{grid-column:3;font-size:14px}
+.mob .l-bar i{width:9px;height:8px}
+.mob .l-table{margin-top:4px}
+.l-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--paper)}
+.desk .l-foot{padding:24px 0 32px}
+.mob .l-foot{position:sticky;bottom:0;margin:24px -20px 0;padding:14px 20px 22px;border-top:1px solid var(--rule)}
+.l-foot p{font-size:15px;color:var(--steel)}
+.l-cta{height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--pine);color:#fff;font-weight:600}
+
+/* =====================================================================
+   3. TIMELINE
+   ===================================================================== */
+.t{--fog:#F5F5F7;--paper:#fff;--ink:#241F2B;--ash:#5F5A66;--mul:#6E2656;--tint:#F4E7EF;--grid:#E4E3E8;--ctl:#7E7886;
+  background:var(--fog);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.t :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.t.desk{padding:40px 40px 0}
+.t.mob{padding:28px 20px 0}
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.t-head .t-name{width:300px;margin:0}
+.t-from{font-size:15px;color:var(--ash)}
+.t-title{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:4px 0 6px}
+.desk .t-title{font-size:34px}
+.t-note{color:var(--ash);max-width:58ch}
+.t-name{display:block;margin-top:20px}
+.t-name span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.t-name input{width:100%;height:48px;border:1px solid var(--ctl);border-radius:8px;padding:0 12px;font-size:17px;background:#fff}
+.t-bar{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.t-hint{font-size:15px;color:var(--ash)}
+.mob .t-hint{margin-top:22px}
+.t-legend{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ash)}
+.mob .t-legend{margin-top:6px}
+.t-ramp{display:flex}
+.t-ramp i{width:14px;height:12px}
+.t-ramp i:first-child{border-radius:3px 0 0 3px}.t-ramp i:last-child{border-radius:0 3px 3px 0}
+.t-grid{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 24px 8px}
+.t-axis{display:flex;height:28px}
+.t-axis-pad{flex:0 0 132px}
+.t-hours{position:relative;flex:1}
+.t-hours span{position:absolute;top:4px;transform:translateX(-50%);font-size:13px;color:var(--ash)}
+.t-hours span:first-child{transform:none}.t-hours span:last-child{transform:translateX(-100%)}
+.t-row{display:flex;align-items:center;min-height:104px;border-top:1px solid var(--grid)}
+.desk .t-day{flex:0 0 132px;display:flex;flex-direction:column;line-height:1.3}
+.t-day b{font-weight:600}
+.t-day span{color:var(--ash);font-size:15px}
+.t-track{position:relative;flex:1;align-self:stretch}
+.t-track > i{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.t-block{position:absolute;top:24px;width:124px;height:64px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:center;column-gap:6px;
+  padding:6px 10px;border:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(36,31,43,.08)}
+.t-block.t-dark{color:var(--ink)}
+.t-block.t-light{color:#fff}
+.t-time{font-size:19px;font-weight:600;line-height:1.2}
+.t-n{font-size:14px;grid-column:1}
+.t-check{grid-column:2;grid-row:1 / span 2;align-self:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
+.t-check svg{width:14px;height:14px;fill:none;stroke:transparent;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.t-block[aria-pressed="true"] .t-check{background:var(--ink);border-color:var(--ink)}
+.t-block.t-light[aria-pressed="true"] .t-check{background:#fff;border-color:#fff}
+.t-block[aria-pressed="true"] .t-check svg{stroke:#fff}
+.t-block.t-light[aria-pressed="true"] .t-check svg{stroke:var(--mul)}
+.t-block.is-best{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--mul)}
+.t-bestlabel{position:absolute;top:2px;font-size:13px;font-weight:600;color:var(--mul)}
+.t-bottom{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:24px 0 32px}
+.t-detail h3{font-size:16px;font-weight:600}
+.t-detail p{color:var(--ash);font-size:15px;max-width:60ch}
+.mob .t-detail{margin-top:24px;padding:16px;background:var(--paper);border-radius:12px}
+.t-foot{display:flex;align-items:center;gap:20px;flex:0 0 auto}
+.mob .t-foot{position:sticky;bottom:0;justify-content:space-between;margin:24px -20px 0;padding:14px 20px 22px;background:rgba(245,245,247,.96);border-top:1px solid var(--grid)}
+.t-foot p{font-size:15px;color:var(--ash)}
+.t-cta{height:48px;padding:0 24px;border:0;border-radius:8px;background:var(--mul);color:#fff;font-weight:600}
+/* mobile timeline */
+.t-mday{margin-top:24px}
+.mob .t-day{display:flex;gap:8px;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--grid)}
+.t-stack{position:relative;margin-top:12px;padding-left:16px;border-left:2px solid var(--grid)}
+.t-stack li{position:relative}
+.t-stack li .t-bestlabel{position:static;display:block;margin:6px 0 4px}
+.mob .t-block{position:relative;top:auto;width:100%;height:auto;min-height:60px}
+
+</style>
+</head>
+<body>
+<header class="page-h">
+  <h1>Doodle voting screen, round 2</h1>
+  <p>Three calmer, more practical directions, each at desktop and mobile width. Same poll in all of them: Tobias is planning Ana's farewell dinner, 8 people have answered, Sofie has picked 3 times, and Saturday at 18:00 leads with 7 of 8.</p>
+  <nav class="page-nav" aria-label="Directions"><a href="#h-d">1. Daylight</a><a href="#h-l">2. Ledger</a><a href="#h-t">3. Timeline</a></nav>
+</header>
+<main>
+
+<section class="dir" aria-labelledby="h-d">
+  <h2 class="dir-h" id="h-d">1. Daylight <span>Calm, the closest to B</span></h2>
+  <p class="dir-cap">Desktop, 1200px</p>
+  <div class="win"><div class="win-bar" aria-hidden="true"><span class="win-url">doodle.app/p/ana-farewell</span></div><div class="screen desk d">
+<div class="d-grid">
+  <aside class="d-side">
+<p class="d-from">Organized by Tobias Lund</p>
+<h2 class="d-title">Farewell dinner for Ana</h2>
+<p class="d-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p><p class="d-best"><span class="d-sun" aria-hidden="true"></span><span>Saturday 16 Jan at 18:00 works for the most people: 7 of 8.</span></p><label class="d-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label>
+    <h3 class="d-subh">8 people have answered</h3><ul class="d-people"><li><span class="d-av">T</span>Tobias</li><li><span class="d-av">A</span>Ana</li><li><span class="d-av">M</span>Mikkel</li><li><span class="d-av">P</span>Priya</li><li><span class="d-av">J</span>Jonas</li><li><span class="d-av">H</span>Hanna</li><li><span class="d-av">L</span>Leo</li><li><span class="d-av">C</span>Chiara</li></ul>
+  </aside>
+  <div class="d-board">
+    <p class="d-hint">Select every time you can make.</p>
+    <div class="d-cols"><section class="d-day"><h3><b>Thursday</b> 14 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="d-sw" style="background:#D6B4C4"></span><span class="d-main"><span class="d-time">18:00</span></span><span class="d-count"><span><b>3</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="d-sw" style="background:#948AC4"></span><span class="d-main"><span class="d-time">19:30</span></span><span class="d-count"><span><b>5</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="d-day"><h3><b>Friday</b> 15 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="d-sw" style="background:#C6ADD4"></span><span class="d-main"><span class="d-time">18:30</span></span><span class="d-count"><span><b>4</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="d-sw" style="background:#716DA6"></span><span class="d-main"><span class="d-time">20:00</span></span><span class="d-count"><span><b>6</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="d-day"><h3><b>Saturday</b> 16 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="d-sw" style="background:#F4D890"></span><span class="d-main"><span class="d-time">13:00</span></span><span class="d-count"><span><b>2</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot is-best" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="d-sw" style="background:#D6B4C4"></span><span class="d-main"><span class="d-time">18:00</span><span class="d-flag">Best so far</span></span><span class="d-count"><span><b>7</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="d-sw" style="background:#948AC4"></span><span class="d-main"><span class="d-time">19:30</span></span><span class="d-count"><span><b>5</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section></div>
+    <div class="d-foot"><p>3 times selected</p><button class="d-cta">Save my times</button></div>
+  </div>
+</div></div></div>
+  <div class="dir-row">
+    <div><p class="dir-cap">Mobile, 390px</p><div class="screen mob d">
+<p class="d-from">Organized by Tobias Lund</p>
+<h2 class="d-title">Farewell dinner for Ana</h2>
+<p class="d-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p><p class="d-best"><span class="d-sun" aria-hidden="true"></span><span>Saturday 16 Jan at 18:00 works for the most people: 7 of 8.</span></p><label class="d-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label><p class="d-hint">Select every time you can make.</p><section class="d-day"><h3><b>Thursday</b> 14 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="d-sw" style="background:#D6B4C4"></span><span class="d-main"><span class="d-time">18:00</span></span><span class="d-count"><span><b>3</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="d-sw" style="background:#948AC4"></span><span class="d-main"><span class="d-time">19:30</span></span><span class="d-count"><span><b>5</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="d-day"><h3><b>Friday</b> 15 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="d-sw" style="background:#C6ADD4"></span><span class="d-main"><span class="d-time">18:30</span></span><span class="d-count"><span><b>4</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="d-sw" style="background:#716DA6"></span><span class="d-main"><span class="d-time">20:00</span></span><span class="d-count"><span><b>6</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="d-day"><h3><b>Saturday</b> 16 Jan</h3><ul class="d-sheet"><li><button class="d-slot" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="d-sw" style="background:#F4D890"></span><span class="d-main"><span class="d-time">13:00</span></span><span class="d-count"><span><b>2</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot is-best" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="d-sw" style="background:#D6B4C4"></span><span class="d-main"><span class="d-time">18:00</span><span class="d-flag">Best so far</span></span><span class="d-count"><span><b>7</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li><button class="d-slot" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="d-sw" style="background:#948AC4"></span><span class="d-main"><span class="d-time">19:30</span></span><span class="d-count"><span><b>5</b> of 8</span><span class="d-meter"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span></span><span class="d-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><div class="d-foot"><p>3 times selected</p><button class="d-cta">Save my times</button></div></div></div>
+    <div class="plan"><p class="plan-why">Kept from B: a quiet page where the only colour is the light of day. Removed: the sky band and notches.</p>
+<h4>Colour</h4><ul class="sw"><li><span style="background:#F1F3F4"></span><b>Mist</b><code>#F1F3F4</code></li><li><span style="background:#FFFFFF"></span><b>Paper</b><code>#FFFFFF</code></li><li><span style="background:#1D2733"></span><b>Slate</b><code>#1D2733</code></li><li><span style="background:#56616D"></span><b>Pewter</b><code>#56616D</code></li><li><span style="background:#2C3468"></span><b>Night</b><code>#2C3468</code></li><li><span style="background:#FBF3D2"></span><b>Noon wash</b><code>#FBF3D2</code></li></ul>
+<h4>Type</h4><ul class="ty"><li><span class="ts" style="font-family:'Red Hat Display';font-weight:400">Red Hat Display 400</span><small>Title and times</small></li><li><span class="ts" style="font-family:'Red Hat Text'">Red Hat Text 400/600</span><small>Body, counts, buttons</small></li></ul>
+<h4>Layout and shape</h4><ul class="ly"><li>Desktop: a sidebar with the poll, your name and who has answered, then one column per day.</li><li>Mobile: the same day sheets stacked, with a save bar pinned to the bottom.</li><li>A small swatch shows each time's light (lunch is yellow, late evening indigo). The swatch is the only accent besides Night, which marks your picks and the main button.</li><li>White sheets with 16px corners, hairlines between rows, round checks. The whole row is the button.</li></ul></div>
+  </div>
+</section>
+<section class="dir" aria-labelledby="h-l">
+  <h2 class="dir-h" id="h-l">2. Ledger <span>Plain and practical</span></h2>
+  <p class="dir-cap">Desktop, 1200px</p>
+  <div class="win"><div class="win-bar" aria-hidden="true"><span class="win-url">doodle.app/p/ana-farewell</span></div><div class="screen desk l">
+<header class="l-head"><div class="l-headtext"><p class="l-from">Tobias Lund is asking</p><h2 class="l-title">Farewell dinner for Ana</h2><p class="l-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p></div><div class="l-headform"><label class="l-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label></div></header>
+<p class="l-sum"><b>Best so far:</b> Saturday 16 Jan at 18:00, 7 of 8 people free.</p><div class="l-table"><div class="l-colh" aria-hidden="true"><span>You</span><span>Day</span><span>Time</span><span>Free</span><span>Who can come</span></div><ul class="l-list"><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day">Thursday<small>14 Jan</small></span><span class="l-c-time">18:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i></span><span class="l-n">3 of 8</span></span><span class="l-c-who">Tobias, Priya and Leo</span></button></li><li class=""><button class="l-row" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day"><small></small></span><span class="l-c-time">19:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span><span class="l-n">5 of 8</span></span><span class="l-c-who">Tobias, Ana, Priya, Hanna and Leo</span></button></li><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day">Friday<small>15 Jan</small></span><span class="l-c-time">18:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i></span><span class="l-n">4 of 8</span></span><span class="l-c-who">Mikkel, Jonas, Hanna and Chiara</span></button></li><li class=""><button class="l-row" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day"><small></small></span><span class="l-c-time">20:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span><span class="l-n">6 of 8</span></span><span class="l-c-who">Tobias, Ana, Mikkel, Jonas, Leo and Chiara</span></button></li><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day">Saturday<small>16 Jan</small></span><span class="l-c-time">13:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="l-n">2 of 8</span></span><span class="l-c-who">Ana and Hanna</span></button></li><li class=""><button class="l-row is-best" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day"><small></small></span><span class="l-c-time">18:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span><span class="l-n">7 of 8</span><span class="l-tag">Best</span></span><span class="l-c-who">Tobias, Ana, Mikkel, Priya, Jonas, Hanna and Chiara</span></button></li><li class=""><button class="l-row" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-day"><small></small></span><span class="l-c-time">19:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span><span class="l-n">5 of 8</span></span><span class="l-c-who">Ana, Mikkel, Priya, Jonas and Leo</span></button></li></ul></div><div class="l-foot"><p>You picked 3 of 7 times</p><button class="l-cta">Save my times</button></div></div></div>
+  <div class="dir-row">
+    <div><p class="dir-cap">Mobile, 390px</p><div class="screen mob l"><p class="l-from">Tobias Lund is asking</p><h2 class="l-title">Farewell dinner for Ana</h2><p class="l-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p><label class="l-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label><p class="l-sum"><b>Best so far:</b> Saturday 16 Jan at 18:00, 7 of 8 people free.</p><div class="l-table"><ul class="l-list"><li class="l-dayh">Thursday 14 Jan</li><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">18:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i></span><span class="l-n">3 of 8</span></span><span class="l-c-who">Tobias, Priya and Leo</span></button></li><li class=""><button class="l-row" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">19:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span><span class="l-n">5 of 8</span></span><span class="l-c-who">Tobias, Ana, Priya +2</span></button></li><li class="l-dayh">Friday 15 Jan</li><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">18:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i></span><span class="l-n">4 of 8</span></span><span class="l-c-who">Mikkel, Jonas, Hanna +1</span></button></li><li class=""><button class="l-row" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">20:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span><span class="l-n">6 of 8</span></span><span class="l-c-who">Tobias, Ana, Mikkel +3</span></button></li><li class="l-dayh">Saturday 16 Jan</li><li class="l-first"><button class="l-row" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">13:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="l-n">2 of 8</span></span><span class="l-c-who">Ana and Hanna</span></button></li><li class=""><button class="l-row is-best" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">18:00</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span><span class="l-n">7 of 8</span><span class="l-tag">Best</span></span><span class="l-c-who">Tobias, Ana, Mikkel +4</span></button></li><li class=""><button class="l-row" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="l-box"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="l-c-time">19:30</span><span class="l-c-free"><span class="l-bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i></span><span class="l-n">5 of 8</span></span><span class="l-c-who">Ana, Mikkel, Priya +2</span></button></li></ul></div><div class="l-foot"><p>You picked 3 of 7 times</p><button class="l-cta">Save my times</button></div></div></div>
+    <div class="plan"><p class="plan-why">Treats the poll as a list of options, like a well-made form. Nothing to learn, everything readable.</p>
+<h4>Colour</h4><ul class="sw"><li><span style="background:#FFFFFF"></span><b>Paper</b><code>#FFFFFF</code></li><li><span style="background:#22272B"></span><b>Graphite</b><code>#22272B</code></li><li><span style="background:#5E676F"></span><b>Steel</b><code>#5E676F</code></li><li><span style="background:#E1E4E6"></span><b>Rule</b><code>#E1E4E6</code></li><li><span style="background:#136F53"></span><b>Pine</b><code>#136F53</code></li><li><span style="background:#E7F3EE"></span><b>Pine tint</b><code>#E7F3EE</code></li></ul>
+<h4>Type</h4><ul class="ty"><li><span class="ts" style="font-family:'Public Sans';font-weight:600">Public Sans 400/600</span><small>One family for everything, tabular figures for times and counts</small></li></ul>
+<h4>Layout and shape</h4><ul class="ly"><li>Desktop: a single table with columns for your answer, day, time, how many are free and who.</li><li>Mobile: the same rows grouped under day headings; names shorten to three plus a count.</li><li>Green means yes: your ticks, the count bars and the best row all share Pine.</li><li>Hairline rules, 6px radius on controls only. No surfaces inside surfaces.</li></ul></div>
+  </div>
+</section>
+<section class="dir" aria-labelledby="h-t">
+  <h2 class="dir-h" id="h-t">3. Timeline <span>Calm, time as space</span></h2>
+  <p class="dir-cap">Desktop, 1200px</p>
+  <div class="win"><div class="win-bar" aria-hidden="true"><span class="win-url">doodle.app/p/ana-farewell</span></div><div class="screen desk t">
+<header class="t-head"><div><p class="t-from">Tobias Lund is asking</p><h2 class="t-title">Farewell dinner for Ana</h2><p class="t-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p></div><label class="t-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label></header>
+<div class="t-bar"><p class="t-hint">Select every time you can make.</p><p class="t-legend"><span class="t-ramp" aria-hidden="true"><i style="background:#F4E7EF"></i><i style="background:#ECD8E4"></i><i style="background:#E3C8D8"></i><i style="background:#DAB8CC"></i><i style="background:#D2A9C1"></i><i style="background:#8C4775"></i><i style="background:#7D3666"></i><i style="background:#6E2656"></i></span>Darker means more people are free</p></div>
+<div class="t-grid"><div class="t-axis" aria-hidden="true"><span class="t-axis-pad"></span><div class="t-hours"><span style="left:0.000%">12:00</span><span style="left:9.091%">13:00</span><span style="left:18.182%">14:00</span><span style="left:27.273%">15:00</span><span style="left:36.364%">16:00</span><span style="left:45.455%">17:00</span><span style="left:54.545%">18:00</span><span style="left:63.636%">19:00</span><span style="left:72.727%">20:00</span><span style="left:81.818%">21:00</span><span style="left:90.909%">22:00</span><span style="left:100.000%">23:00</span></div></div><div class="t-row"><h3 class="t-day"><b>Thursday</b><span>14 Jan</span></h3><div class="t-track"><i style="left:0.000%"></i><i style="left:9.091%"></i><i style="left:18.182%"></i><i style="left:27.273%"></i><i style="left:36.364%"></i><i style="left:45.455%"></i><i style="left:54.545%"></i><i style="left:63.636%"></i><i style="left:72.727%"></i><i style="left:81.818%"></i><i style="left:90.909%"></i><i style="left:100.000%"></i><button class="t-block t-dark" style="background:#E3C8D8;left:54.545%" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="t-time">18:00</span><span class="t-n">3 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button><button class="t-block t-dark" style="background:#D2A9C1;left:68.182%" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="t-time">19:30</span><span class="t-n">5 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></div></div><div class="t-row"><h3 class="t-day"><b>Friday</b><span>15 Jan</span></h3><div class="t-track"><i style="left:0.000%"></i><i style="left:9.091%"></i><i style="left:18.182%"></i><i style="left:27.273%"></i><i style="left:36.364%"></i><i style="left:45.455%"></i><i style="left:54.545%"></i><i style="left:63.636%"></i><i style="left:72.727%"></i><i style="left:81.818%"></i><i style="left:90.909%"></i><i style="left:100.000%"></i><button class="t-block t-dark" style="background:#DAB8CC;left:59.091%" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="t-time">18:30</span><span class="t-n">4 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button><button class="t-block t-light" style="background:#8C4775;left:72.727%" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="t-time">20:00</span><span class="t-n">6 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></div></div><div class="t-row"><h3 class="t-day"><b>Saturday</b><span>16 Jan</span></h3><div class="t-track"><i style="left:0.000%"></i><i style="left:9.091%"></i><i style="left:18.182%"></i><i style="left:27.273%"></i><i style="left:36.364%"></i><i style="left:45.455%"></i><i style="left:54.545%"></i><i style="left:63.636%"></i><i style="left:72.727%"></i><i style="left:81.818%"></i><i style="left:90.909%"></i><i style="left:100.000%"></i><button class="t-block t-dark" style="background:#ECD8E4;left:9.091%" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="t-time">13:00</span><span class="t-n">2 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button><span class="t-bestlabel" style="left:54.545%">Best so far</span><button class="t-block t-light is-best" style="background:#7D3666;left:54.545%" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="t-time">18:00</span><span class="t-n">7 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button><button class="t-block t-dark" style="background:#D2A9C1;left:68.182%" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="t-time">19:30</span><span class="t-n">5 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></div></div></div>
+<div class="t-bottom"><div class="t-detail"><h3>Saturday 16 Jan at 18:00</h3><p>Tobias, Ana, Mikkel, Priya, Jonas, Hanna and Chiara can come. Leo can't make it.</p></div><div class="t-foot"><p>3 times selected</p><button class="t-cta">Save my times</button></div></div></div></div>
+  <div class="dir-row">
+    <div><p class="dir-cap">Mobile, 390px</p><div class="screen mob t"><p class="t-from">Tobias Lund is asking</p><h2 class="t-title">Farewell dinner for Ana</h2><p class="t-note">Ana leaves for Lisbon on the 20th. Somewhere central, I'll book once we have a date.</p><label class="t-name"><span>Your name</span><input value="Sofie" autocomplete="given-name"></label><p class="t-hint">Select every time you can make.</p><p class="t-legend"><span class="t-ramp" aria-hidden="true"><i style="background:#F4E7EF"></i><i style="background:#ECD8E4"></i><i style="background:#E3C8D8"></i><i style="background:#DAB8CC"></i><i style="background:#D2A9C1"></i><i style="background:#8C4775"></i><i style="background:#7D3666"></i><i style="background:#6E2656"></i></span>Darker means more people are free</p><section class="t-mday"><h3 class="t-day"><b>Thursday</b><span>14 Jan</span></h3><ul class="t-stack"><li style="margin-top:0px"><button class="t-block t-dark" style="background:#E3C8D8;" aria-pressed="false" aria-label="Thursday 14 Jan at 18:00. 3 of 8 free."><span class="t-time">18:00</span><span class="t-n">3 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li style="margin-top:8px"><button class="t-block t-dark" style="background:#D2A9C1;" aria-pressed="true" aria-label="Thursday 14 Jan at 19:30. 5 of 8 free."><span class="t-time">19:30</span><span class="t-n">5 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="t-mday"><h3 class="t-day"><b>Friday</b><span>15 Jan</span></h3><ul class="t-stack"><li style="margin-top:0px"><button class="t-block t-dark" style="background:#DAB8CC;" aria-pressed="false" aria-label="Friday 15 Jan at 18:30. 4 of 8 free."><span class="t-time">18:30</span><span class="t-n">4 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li style="margin-top:8px"><button class="t-block t-light" style="background:#8C4775;" aria-pressed="false" aria-label="Friday 15 Jan at 20:00. 6 of 8 free."><span class="t-time">20:00</span><span class="t-n">6 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><section class="t-mday"><h3 class="t-day"><b>Saturday</b><span>16 Jan</span></h3><ul class="t-stack"><li style="margin-top:0px"><button class="t-block t-dark" style="background:#ECD8E4;" aria-pressed="false" aria-label="Saturday 16 Jan at 13:00. 2 of 8 free."><span class="t-time">13:00</span><span class="t-n">2 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li style="margin-top:32px"><span class="t-bestlabel">Best so far</span><button class="t-block t-light is-best" style="background:#7D3666;" aria-pressed="true" aria-label="Saturday 16 Jan at 18:00. 7 of 8 free."><span class="t-time">18:00</span><span class="t-n">7 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li><li style="margin-top:8px"><button class="t-block t-dark" style="background:#D2A9C1;" aria-pressed="true" aria-label="Saturday 16 Jan at 19:30. 5 of 8 free."><span class="t-time">19:30</span><span class="t-n">5 of 8</span><span class="t-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4 8-9"/></svg></span></button></li></ul></section><div class="t-detail"><h3>Saturday 16 Jan at 18:00</h3><p>Tobias, Ana, Mikkel, Priya, Jonas, Hanna and Chiara can come. Leo can't make it.</p></div><div class="t-foot"><p>3 times selected</p><button class="t-cta">Save my times</button></div></div></div>
+    <div class="plan"><p class="plan-why">Shows times where they sit in the day, so you see at once that 13:00 is lunch and 20:00 is late.</p>
+<h4>Colour</h4><ul class="sw"><li><span style="background:#F5F5F7"></span><b>Fog</b><code>#F5F5F7</code></li><li><span style="background:#FFFFFF"></span><b>Paper</b><code>#FFFFFF</code></li><li><span style="background:#241F2B"></span><b>Ink</b><code>#241F2B</code></li><li><span style="background:#5F5A66"></span><b>Ash</b><code>#5F5A66</code></li><li><span style="background:#6E2656"></span><b>Mulberry</b><code>#6E2656</code></li><li><span style="background:#F4E7EF"></span><b>Mulberry tint</b><code>#F4E7EF</code></li></ul>
+<h4>Type</h4><ul class="ty"><li><span class="ts" style="font-family:'Hanken Grotesk';font-weight:600">Hanken Grotesk 400/600</span><small>One family, tabular figures</small></li></ul>
+<h4>Layout and shape</h4><ul class="ly"><li>Desktop: days as rows on a shared 12:00 to 23:00 axis, each time a block placed at its start.</li><li>Mobile: days stacked; the space between blocks grows with the time between them.</li><li>Block shade goes from pale to Mulberry as more people are free, so the busiest block stands out without a badge.</li><li>8px corners on blocks, a check in the corner for your picks, details for the best time below the grid.</li></ul></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
